@@ -1,0 +1,124 @@
+{
+  "name": "finddock",
+  "displayName": "FindDock",
+  "description": "Keep multiple file search results pinned in bottom tabs with live context preview, file masks, and stale-match tracking. | 在底部多标签保留多组文件查找结果，支持上下文预览、文件掩码与失效追踪。",
+  "publisher": "MiloFeng",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "finddock.search",
+        "title": "FindDock: 在文件中查找"
+      },
+      {
+        "command": "finddock.show",
+        "title": "FindDock: 打开查找窗口"
+      },
+      {
+        "command": "finddock.directory",
+        "title": "FindDock: 在目录中查找"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "finddock.directory",
+          "when": "explorerResourceIsFolder && resourceScheme == file",
+          "group": "navigation@6"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "finddock.search",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f",
+        "when": "workspaceFolderCount > 0 && isWorkspaceTrusted && !isWeb"
+      }
+    ],
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "finddock",
+          "title": "查找",
+          "icon": "media/find.svg"
+        }
+      ]
+    },
+    "views": {
+      "finddock": [
+        {
+          "type": "webview",
+          "id": "finddock.results",
+          "name": "FindDock"
+        }
+      ]
+    }
+  },
+  "files": [
+    "out/extension.js",
+    "out/search.js",
+    "media/ui.js",
+    "media/ui.css",
+    "media/find.svg",
+    "media/icon.png",
+    "README.md",
+    "CHANGELOG.md",
+    "SUPPORT.md",
+    "PRIVACY.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "find",
+    "search",
+    "find in files",
+    "search tabs",
+    "code preview",
+    "file mask",
+    "查找",
+    "搜索",
+    "多标签查找",
+    "上下文预览"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#101C33",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "qna": "marketplace",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MiloFeng/vs-plugins-find-dock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MiloFeng/vs-plugins-find-dock/issues"
+  },
+  "homepage": "https://github.com/MiloFeng/vs-plugins-find-dock#readme",
+  "scripts": {
+    "build": "tsc -p . && node --check media/ui.js",
+    "test": "npm run build && node --test test/search.test.cjs test/regression.test.cjs",
+    "package": "npm run build && vsce package --no-dependencies --githubBranch main"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "5.9"
+  }
+}
