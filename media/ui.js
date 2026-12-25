@@ -81,7 +81,7 @@
     $('q').oninput = (e) => {
       if (!e.isComposing) search();
     };
-    $('q').oncompositionend = search;
+    $('q').addEventListener('compositionend', search);
     $('mask').oninput = () => {
       $('filter').checked = !!$('mask').value;
       search();

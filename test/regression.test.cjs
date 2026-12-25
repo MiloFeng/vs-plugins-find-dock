@@ -216,12 +216,53 @@ for (const [name, head, remove, insert] of [
 }
 
 const noop = () => {};
+test('中文选词只搜索一次，兼容组合结束后有无普通 input', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const js = await fs.readFile(path.join(__dirname, '../media/ui.js'), 'utf8');
+  const q = new EventTarget();
+  const stub = { append: noop, getAttribute: noop, classList: { contains: () => false } };
+  const searches = [];
+  vm.runInNewContext(js, {
+    acquireVsCodeApi: () => ({
+      postMessage: (m) => {
+        if (m.type === 'search') searches.push(m.text);
+      },
+    }),
+    document: {
+      body: stub,
+      createElement: () => ({}),
+      getElementById: (id) => (id === 'q' ? q : stub),
+      addEventListener: noop,
+    },
+    window: { addEventListener: noop },
+    setTimeout,
+    clearTimeout,
+  });
+  for (const trailingInput of [false, true]) {
+    q.value = 'banben';
+    q.oninput({ isComposing: true });
+    t.mock.timers.tick(300);
+    assert.deepEqual(searches, []);
+    q.value = '版本';
+    q.oninput({ isComposing: true });
+    q.dispatchEvent(new Event('compositionend'));
+    if (trailingInput) q.oninput({ isComposing: false });
+    t.mock.timers.tick(300);
+    assert.deepEqual(searches.splice(0), ['版本']);
+  }
+});
+
 test('无效消息在任何 DOM 变更之前被丢弃', async () => {
   const js = await fs.readFile(path.join(__dirname, '../media/ui.js'), 'utf8');
   for (const dock of [true, false]) {
     let receive,
       touched = false;
-    const stub = { append: noop, setAttribute: noop, classList: { contains: () => dock } };
+    const stub = {
+      append: noop,
+      setAttribute: noop,
+      addEventListener: noop,
+      classList: { contains: () => dock },
+    };
     const document = {
       body: stub,
       createElement: () => ({ ...stub }),

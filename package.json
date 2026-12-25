@@ -3,7 +3,7 @@
   "displayName": "FindDock",
   "description": "Keep multiple file search results pinned in bottom tabs with live context preview, file masks, and stale-match tracking. | 在底部多标签保留多组文件查找结果，支持上下文预览、文件掩码与失效追踪。",
   "publisher": "MiloFeng",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "MIT",
   "engines": {

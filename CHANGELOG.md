@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## 1.0.1
+
+### English
+- Fixed live search so results update as soon as you confirm a Chinese input method candidate, without an extra keystroke.
+
+### 简体中文
+- 修复中文输入法选词后搜索结果未自动更新的问题，无需再按空格或删除键。
+
 ## 1.0.0
 
 ### English
